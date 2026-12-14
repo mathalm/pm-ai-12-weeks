@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM and AI in 12 weeks</title>
+<meta name="claude:search" content="A 12-week study tracker for a developer learning product management from scratch and learning the AI engineering concepts behind real products. A calm notebook-style page in warm paper tones with a deep green accent: an 'Up next' card shows the next task, a rising staircase of twelve steps shows progress, and each week folds open into Monday to Friday, every day its own fold-open section with product and AI tasks and resource links, plus key English terms and a short written reflection. Light and dark theme button. Similar to a course syllabus, learning roadmap or habit checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6f3ed,#131412);
+  --card:light-dark(#fffdf8,#1a1c19);
+  --ink:light-dark(#1e1d1a,#ecebe5);
+  --mute:light-dark(#67625a,#a3a299);
+  --faint:light-dark(#8a857c,#7f7f77);
+  --line:light-dark(#e3ded3,#2b2e29);
+  --soft:light-dark(#efebe2,#212420);
+  --acc:light-dark(#2d6a4c,#7cc49c);
+  --acc-ink:light-dark(#245a40,#8fd3ad);
+  --acc-soft:light-dark(#e2eee6,#1e2d24);
+  --on-acc:light-dark(#fff,#0e1a13);
+  --mark:light-dark(#c47a12,#e6b04e);
+  --shadow:light-dark(0 1px 2px rgb(40 32 20 / .06),0 1px 2px rgb(0 0 0 / .4));
+  --shadow-lg:light-dark(0 6px 24px -8px rgb(40 32 20 / .16),0 8px 28px -10px rgb(0 0 0 / .6));
+  --r:14px;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--acc);color:var(--on-acc)}
+textarea{caret-color:var(--acc)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--acc-ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,4vw)}
+
+/* hero */
+.hero{padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+h1{font-size:clamp(40px,6.4vw,68px);font-weight:500}
+h1 em{font-style:normal;color:var(--acc-ink)}
+.lede{color:var(--mute);margin:16px 0 0;max-width:44ch;font-size:17px}
+.score{display:flex;align-items:baseline;gap:14px;margin-top:28px;flex-wrap:wrap}
+.score .big{font:500 clamp(56px,8vw,84px)/1 var(--serif);letter-spacing:-.02em}
+.score span:last-child{color:var(--mute);font-size:15px}
+.stairs-box{display:flex;flex-direction:column;gap:10px}
+.stairs{display:flex;align-items:flex-end;gap:clamp(4px,.8vw,8px);height:clamp(150px,22vw,220px)}
+.step{flex:1;height:var(--h);position:relative;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;border-radius:6px 6px 2px 2px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .3s var(--ease)}
+.step i{display:block;height:0;background:var(--acc);transition:height .6s var(--ease)}
+.step:hover{transform:translateY(-3px)}
+.step.now{box-shadow:inset 0 0 0 2px var(--mark)}
+.step:focus-visible{outline-offset:2px}
+.steps-num{display:flex;gap:clamp(4px,.8vw,8px);font-size:12px;color:var(--faint)}
+.steps-num span{flex:1;text-align:center}
+.steps-num .now{color:var(--mark);font-weight:600}
+.stairs-cap{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+
+/* up next */
+.next{margin-top:clamp(28px,4vw,40px);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
+.next-k{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.next-k .dot{width:8px;height:8px;border-radius:50%;background:var(--mark);flex:none}
+.next-t{font:500 clamp(20px,2.4vw,24px)/1.25 var(--serif);margin-top:6px}
+.next-acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.btn:hover{border-color:var(--faint)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.primary:hover{background:var(--acc-ink)}
+.btn svg{flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:12px;padding-block:8px}
+.weeks{position:relative;flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
+.weeks::-webkit-scrollbar{display:none}
+.weeks a{flex:none;position:relative;min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;transition:background .2s,color .2s}
+.weeks a:hover{background:var(--soft);color:var(--ink)}
+.weeks a.done{color:var(--acc-ink);background:var(--acc-soft)}
+.weeks a.now{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--mark)}
+.weeks a.now::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--mark)}
+#theme{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+#theme:hover{border-color:var(--faint)}
+.status{font-size:13px;color:var(--faint);padding-top:14px;display:flex;align-items:center;gap:8px}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:.7;flex:none}
+
+/* months */
+.month{padding-block:clamp(40px,6vw,72px) 0}
+.mhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;align-items:start;margin-bottom:24px}
+h2{font-size:clamp(28px,3.6vw,38px)}
+.mhead p{margin:10px 0 0;color:var(--mute);max-width:52ch}
+.mprog{margin-top:14px;font-size:14px;color:var(--faint)}
+.deliv{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);background:var(--acc-soft);color:var(--ink);font-size:15px}
+.deliv svg{flex:none;color:var(--acc-ink);margin-top:2px}
+.deliv strong{display:block;font-weight:600;color:var(--acc-ink);margin-bottom:2px}
+
+/* weeks */
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);scroll-margin-top:84px;transition:box-shadow .3s}
+.week[open]{border-color:color-mix(in srgb,var(--faint) 45%,var(--line))}
+.week>summary{list-style:none;display:flex;align-items:center;gap:16px;padding:16px 20px;cursor:pointer;border-radius:var(--r);min-height:72px}
+.week>summary::-webkit-details-marker{display:none}
+.week>summary:focus-visible{outline-offset:-2px}
+.wnum{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--sans);color:var(--mute);background:var(--soft)}
+.week.is-now .wnum{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--mark)}
+.week.is-done .wnum{background:var(--acc);color:var(--on-acc)}
+.week.is-done .wnum b{display:none}
+.wnum svg{display:none}
+.week.is-done .wnum svg{display:block}
+.wt{flex:1}
+.wt small{display:block;font-size:13px;color:var(--faint);margin-bottom:2px}
+.week.is-now .wt small{color:var(--mark);font-weight:500}
+.wt h3{font-size:clamp(19px,2.2vw,22px)}
+.meter{flex:0 0 150px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.meter .bar{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .5s var(--ease)}
+.meter span:last-child{min-width:38px;text-align:right}
+.chev{flex:none;color:var(--faint);transition:transform .3s var(--ease)}
+.week[open] .chev{transform:rotate(180deg)}
+.wbody{border-top:1px solid var(--line)}
+.days{padding:4px 20px}
+.day{border-bottom:1px solid var(--line)}
+.day>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;cursor:pointer;border-radius:10px}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary:hover .dname{color:var(--acc-ink)}
+.day>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.day .chev{width:18px;height:18px}
+.day[open] .chev{transform:rotate(180deg)}
+.dname{flex:1;font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:10px;transition:color .2s}
+.dname small{font-weight:400;font-size:13px;color:var(--faint)}
+.dcount{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.day.is-done .dcount{color:var(--acc-ink);font-weight:600}
+.day.today .dname,.day.today .dname small{color:var(--mark)}
+.dbody{padding:0 0 14px 0}
+.dres{margin-top:8px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--soft) 60%,var(--card))}
+.dres h4{margin:0;font:600 13px var(--sans);color:var(--mute)}
+.dres ul{margin:4px 0 0;padding:0;list-style:none}
+.dres li a{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:15px}
+.dres li a svg{flex:none;opacity:.7}
+.wkend{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:16px 0}
+.wkend .dname{flex:none;color:var(--mute)}
+.wknote{color:var(--mute);font-size:15px}
+.tag{font-style:normal;display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:999px;margin-right:8px;vertical-align:2px;background:var(--acc-soft);color:var(--acc-ink)}
+.tag.ai{background:color-mix(in srgb,var(--mark) 16%,transparent);color:var(--ink)}
+label.t input:checked+span .tag{opacity:.55}
+.extra h4{margin:0 0 4px;font:600 14px var(--sans);color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.col h4 span{font-weight:400;color:var(--faint)}
+label.t{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;margin:0 -8px;border-radius:10px;cursor:pointer;min-height:44px;transition:background .15s}
+label.t:hover{background:var(--soft)}
+label.t input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--faint);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:var(--card);transition:background .2s,border-color .2s,transform .25s var(--ease)}
+label.t input::after{content:"";width:5px;height:10px;border:solid var(--on-acc);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .3s var(--ease)}
+label.t input:checked{background:var(--acc);border-color:var(--acc)}
+label.t input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+label.t input:active{transform:scale(.88)}
+label.t input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label.t span{transition:color .2s}
+label.t input:checked+span{color:var(--faint);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--faint) 60%,transparent)}
+.extra{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 32px;padding:16px 20px 18px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 55%,var(--card))}
+.extra ul{margin:6px 0 0;padding:0;list-style:none}
+.extra li{margin:0}
+.extra li a{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:15px}
+.extra li a svg{flex:none;opacity:.7}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.terms span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;color:var(--ink)}
+.refl{padding:18px 20px 20px;border-top:1px solid var(--line)}
+.refl label{display:block;font-weight:600;font-size:14px}
+.refl label span{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+textarea{display:block;width:100%;min-height:112px;margin-top:10px;font:16px/1.6 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical;transition:border-color .2s,background .2s}
+textarea::placeholder{color:var(--faint)}
+textarea:hover{border-color:color-mix(in srgb,var(--faint) 60%,var(--line))}
+textarea:focus-visible{outline:none;border-color:var(--acc);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+
+footer{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px 40px}
+
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);align-items:start}
+  .mhead{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .next{grid-template-columns:minmax(0,1fr)}
+  .stairs{height:112px}
+  .extra{grid-template-columns:minmax(0,1fr)}
+  .days{padding-inline:16px}
+  .week>summary{flex-wrap:wrap;gap:10px 14px;padding:14px 16px}
+  .wt{flex:1 1 calc(100% - 100px)}
+  .meter{order:3;flex:1 1 100%;padding-left:54px}
+  .extra,.refl{padding-inline:16px}
+  #theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #theme{width:44px;padding:0;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>PM and AI in <em>12 weeks</em></h1>
+        <p class="lede">Product management from zero, plus the AI engineering concepts behind real products. Tick each task as you finish it, and write your weekly reflection in English.</p>
+        <div class="score"><span class="big" id="pct">0%</span><span id="pctTxt">0 of 0 tasks done</span></div>
+      </div>
+      <div class="stairs-box">
+        <div class="stairs" id="stairs"></div>
+        <div class="steps-num" id="stepsNum" aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="next" id="next" aria-labelledby="nextK">
+      <div>
+        <div class="next-k" id="nextK"><span class="dot"></span><span id="nextWeek">Up next</span></div>
+        <div class="next-t" id="nextTask"></div>
+      </div>
+      <div class="next-acts">
+        <a class="btn" id="nextGo" href="#week-1">Open week</a>
+        <button type="button" class="btn primary" id="nextDo"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mark as done</button>
+      </div>
+    </section>
+  </div>
+</header>
+<nav aria-label="Weeks"><div class="wrap navin"><div class="weeks" id="nav"></div><button type="button" id="theme" aria-label="Switch theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span id="themeTxt">Dark</span></button></div></nav>
+<div class="wrap"><div class="status" id="status" role="status">Loading your progress…</div></div>
+<main id="main"></main>
+<footer><div class="wrap">Benchmarks: <a href="https://roadmap.sh/product-manager">roadmap.sh/product-manager</a>, <a href="https://roadmap.sh/ai-engineer">roadmap.sh/ai-engineer</a> and <a href="https://roadmap.sh/prompt-engineering">roadmap.sh/prompt-engineering</a>. Plan for about 8 to 10 hours a week: roughly 65% product, 35% AI. The AI track is mostly reading and watching, with a few small optional exercises.</div></footer>
+
+<script>
+{
+const R={
+  pm:["roadmap.sh Product Manager","https://roadmap.sh/product-manager"],
+  ai:["roadmap.sh AI Engineer","https://roadmap.sh/ai-engineer"],
+  pe:["roadmap.sh Prompt Engineering","https://roadmap.sh/prompt-engineering"],
+  kar:["Karpathy: Intro to Large Language Models (video)","https://www.youtube.com/watch?v=zjkBMFhNj_g"],
+  b3:["3Blue1Brown: Neural networks (series)","https://www.youtube.com/watch?v=aircAruvnKk"],
+  ant:["Anthropic prompt engineering guide","https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"],
+  dla:["DeepLearning.AI short courses","https://www.deeplearning.ai/short-courses/"],
+  lenny:["Lenny's Newsletter","https://www.lennysnewsletter.com"],
+  tok:["Tokenizer playground","https://platform.openai.com/tokenizer"]
+};
+const M=[
+  {n:1,title:"Product foundations and first LLM apps",goal:"Learn what a PM does, how discovery works, and how LLM apps work: APIs, local models, context and structured output.",deliv:"A discovery document for one real problem: personas, interview insights and a competitor map."},
+  {n:2,title:"Strategy, execution and metrics",goal:"Turn discovery into a strategy, a prioritised MVP and a PRD, while you learn how semantic search, RAG, agents and evals work.",deliv:"A complete PRD for your solution, with success metrics and an A/B test plan."},
+  {n:3,title:"AI product management and your case study",goal:"Bring both tracks together: learn how AI runs in production, sketch a small prototype and present your case study.",deliv:"An end-to-end case study: problem, discovery, PRD, AI prototype, metrics and lessons learned."}
+];
+const W=[
+  {n:1,m:1,title:"What a product manager does",
+   pm:["Read the Introduction section of the roadmap.sh Product Manager roadmap","Read Inspired (Marty Cagan), Part I","Learn the differences between Product Manager, Product Owner and Project Manager","Write one page, in English: \"What a PM does\", in your own words"],
+   ai:["Learn how an LLM API call works: messages, roles, system prompt, max_tokens, temperature", "Make one test call with the API quickstart to see a real request and response", "Refresh ML basics: training vs inference, supervised vs unsupervised learning"],
+   res:["pm","ai"],terms:["outcome vs output","stakeholder","discovery","delivery","product lifecycle"]},
+  {n:2,m:1,title:"Discovery: the problem before the solution",
+   pm:["Read the first half of The Mom Test (Rob Fitzpatrick)","Pick a real problem for your 12-week case (at work or a side idea)","Draft 2 proto-personas","Write 3 Jobs to be Done statements: \"When…, I want to…, so I can…\""],
+   ai:["Learn the difference between hosted models and open models you run yourself (Ollama)", "Understand how to choose a model: quality, latency, cost and privacy", "Watch 3Blue1Brown chapters 1 and 2 to understand weights, training and overfitting"],
+   res:["b3","pm"],terms:["persona","job to be done","pain point","problem/solution fit","assumption"]},
+  {n:3,m:1,title:"User research",
+   pm:["Finish The Mom Test","Write an interview script of 5 to 7 questions with no leading questions","Run 3 real user interviews","Synthesize the interviews into insights with an affinity map"],
+   ai:["Learn how streaming and conversation history work in chat apps", "Understand the context window: tokens, limits, and strategies like trimming and summarising", "Watch Karpathy's Intro to LLMs and learn how token pricing works"],
+   res:["kar","tok"],terms:["user interview","leading question","insight","affinity map","usability test"]},
+  {n:4,m:1,title:"Market, competition and value proposition",
+   pm:["Build a competitor matrix of 3 to 5 competitors","Fill in a Value Proposition Canvas for your main persona","Write a positioning statement (\"For [who], [product] is the [category] that…\")","Put together the month 1 discovery document"],
+   ai:["Learn prompt patterns: system prompts, templates, few-shot and chain-of-thought", "Understand structured output: JSON schemas, validation with Pydantic or Zod, and retries", "Read how teams version and test prompts like code"],
+   res:["ant","pe"],terms:["value proposition","positioning","market segment","differentiator","competitive advantage"]},
+  {n:5,m:2,title:"Vision, strategy and outcome-based roadmaps",
+   pm:["Start Escaping the Build Trap (Melissa Perri)","Write a product vision for your case","Define one quarter of OKRs: 1 objective, 2 to 3 key results","Draft a Now / Next / Later roadmap based on outcomes"],
+   ai:["Learn what embeddings are and how cosine similarity measures meaning", "Understand chunking strategies (fixed size, by paragraph, with overlap) and their trade-offs"],
+   res:["pm","ai"],terms:["vision","strategy","OKR","key result","now / next / later"]},
+  {n:6,m:2,title:"Prioritisation and the MVP",
+   pm:["List 10 solution ideas that came out of discovery","Score them with RICE, then sort them again with MoSCoW and compare","Define the MVP scope and write its non-goals"],
+   ai:["Learn how vector databases work (pgvector, Chroma) and what metadata filters do", "Understand the full RAG pipeline: chunk, embed, retrieve, generate, cite", "Learn re-ranking and hybrid (keyword + vector) search, and when they help"],
+   res:["dla","ai"],terms:["RICE","MoSCoW","trade-off","MVP","non-goal"]},
+  {n:7,m:2,title:"Requirements: PRDs and user stories",
+   pm:["Write the PRD for your MVP: problem, goals, non-goals, scope, risks","Write 5 to 8 user stories with acceptance criteria in Given / When / Then format","Ask to sit in on a refinement or planning session with a PM at work","Review Scrum and Kanban from the PM's point of view"],
+   ai:["Learn how tool use (function calling) and the agent loop work", "Understand MCP: what servers, clients and tools are, and why it matters", "Read Building effective agents: workflows vs agents, and common guardrails"],
+   res:["pm","dla"],terms:["PRD","user story","acceptance criteria","backlog refinement","definition of done"]},
+  {n:8,m:2,title:"Metrics and experiments",
+   pm:["Define a North Star metric and 3 input metrics for your case","Map your product onto the AARRR funnel","Design an A/B test: hypothesis, main metric, guardrail metric, sample size","Start Continuous Discovery Habits (Teresa Torres)","Finish the month 2 PRD with metrics"],
+   ai:["Learn how LLM evals work: test sets, exact-match checks and LLM-as-judge", "Understand how to compare prompts or models on quality, latency and cost", "Learn how teams run evals automatically with tools like promptfoo"],
+   res:["lenny","ai"],terms:["North Star metric","retention","cohort","conversion rate","guardrail metric"]},
+  {n:9,m:3,title:"AI product management",
+   pm:["Check where AI really helps your case, and where a rule or plain code is enough","Design the UX for failure: low confidence, wrong answers, a user feedback loop","Read chapter 1 of AI Engineering (Chip Huyen)","Update the PRD with an AI section: model choice, risks, evals"],
+   ai:["Learn prompt injection and the OWASP Top 10 for LLM apps, and the main defences", "Understand production basics: retries with backoff, timeouts, rate limits, fallback models"],
+   res:["ai","lenny"],terms:["non-deterministic","human in the loop","confidence","fallback","prompt injection"]},
+  {n:10,m:3,title:"Go-to-market and stakeholders",
+   pm:["Write a go-to-market one-pager: audience, message, channels, launch plan","Build a stakeholder map (power vs interest)","Write a stakeholder update in English, as if the project were real","Plan the launch: beta group, success criteria, rollback plan"],
+   ai:["Learn what LLM observability is: tracing prompts, tokens and latency (e.g. Langfuse)", "Understand the cost levers: prompt caching and routing easy requests to smaller models", "Estimate on paper the cost per user per month of your AI feature"],
+   res:["pm","lenny"],terms:["go-to-market","launch","beta","rollout","stakeholder update"]},
+  {n:11,m:3,title:"Prototype the AI feature",
+   pm:["Turn the PRD into a small build plan with the 3 most important flows"],
+   ai:["Learn a typical AI app architecture: backend API, RAG, tools and UI", "Optional: build a small prototype of your main flow (a notebook or script is enough)", "Walk through your eval plan against the feature design and note the risky cases"],
+   res:["dla","ant"],terms:["prototype","API","latency","eval set","iteration"]},
+  {n:12,m:3,title:"Measure and present",
+   pm:["Write the case study: problem, discovery, PRD, prototype, metrics, lessons","Record a 5-minute presentation of your case, in English","Share it on your portfolio or LinkedIn","Ask 2 people (a PM and a dev) for feedback"],
+   ai:["Learn how AI apps are deployed and how API keys and secrets are kept safe", "Learn when fine-tuning beats RAG or prompting, and what LoRA is", "Draw an architecture diagram of your AI feature for the case study"],
+   res:["lenny","pm"],terms:["case study","lesson learned","next steps","retrospective","feedback"]}
+];
+const tasks=w=>[...w.pm.map((t,i)=>["w"+w.n+"-p"+i,t]),...w.ai.map((t,i)=>["w"+w.n+"-e"+i,t])];
+const ALL=W.flatMap(tasks);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS="pmai12";
+let done=new Set(),notes={},db=null,col=null;
+try{const s=JSON.parse(localStorage.getItem(LS)||"{}");done=new Set(s.done||[]);notes=s.notes||{}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({done:[...done],notes}))}catch(e){}};
+const status=document.getElementById("status");
+const $=id=>document.getElementById(id);
+
+const ICON_CHECK=`<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_CHEV=`<svg class="chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_OUT=`<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3h7v7M13 3L5 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_FLAG=`<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 17V3.5M5 4h9l-2 3.5 2 3.5H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+Object.assign(R,{
+  gml:["Google Machine Learning Crash Course","https://developers.google.com/machine-learning/crash-course"],
+  insp:["Inspired (Marty Cagan) on Goodreads","https://www.goodreads.com/search?q=Inspired+Marty+Cagan"],
+  mom:["The Mom Test (official site)","https://www.momtestbook.com"],
+  persona:["NN/g: Personas","https://www.nngroup.com/articles/persona/"],
+  jtbd:["Christensen Institute: Jobs to be Done","https://www.christenseninstitute.org/theory/jobs-to-be-done/"],
+  affin:["NN/g: Affinity diagramming","https://www.nngroup.com/articles/affinity-diagram/"],
+  vpc:["Strategyzer: Value Proposition Canvas","https://www.strategyzer.com/canvas/value-proposition-canvas"],
+  pos:["April Dunford on positioning","https://www.aprildunford.com"],
+  ebt:["Escaping the Build Trap on Goodreads","https://www.goodreads.com/search?q=Escaping+the+Build+Trap"],
+  okr:["What Matters: OKRs","https://www.whatmatters.com"],
+  emb:["Embeddings guide (OpenAI docs)","https://platform.openai.com/docs/guides/embeddings"],
+  vdb:["Pinecone: What is a vector database?","https://www.pinecone.io/learn/vector-database/"],
+  rice:["Intercom: RICE prioritisation","https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"],
+  gherkin:["Gherkin reference (Given / When / Then)","https://cucumber.io/docs/gherkin/reference/"],
+  scrum:["The Scrum Guide","https://scrumguides.org"],
+  kanban:["Atlassian: Kanban","https://www.atlassian.com/agile/kanban"],
+  agents:["Anthropic: Building effective agents","https://www.anthropic.com/research/building-effective-agents"],
+  ns:["Amplitude: North Star Playbook","https://amplitude.com/north-star"],
+  ab:["Evan Miller: A/B test sample size calculator","https://www.evanmiller.org/ab-testing/sample-size.html"],
+  cdh:["Product Talk (Teresa Torres)","https://www.producttalk.org"],
+  evals:["Hamel Husain: Your AI product needs evals","https://hamel.dev/blog/posts/evals/"],
+  pair:["Google PAIR: People + AI Guidebook","https://pair.withgoogle.com/guidebook"],
+  aie:["AI Engineering (Chip Huyen) on Goodreads","https://www.goodreads.com/search?q=AI+Engineering+Chip+Huyen"],
+  owasp:["OWASP Top 10 for LLM applications","https://genai.owasp.org/llm-top-10/"],
+  price:["Anthropic API pricing","https://www.anthropic.com/pricing"],
+  api:["Claude API: getting started","https://docs.anthropic.com/en/api/getting-started"],
+  ollama:["Ollama (run open models locally)","https://ollama.com"],
+  stream:["Claude API: streaming","https://docs.anthropic.com/en/docs/build-with-claude/streaming"],
+  pydantic:["Pydantic docs (Python)","https://docs.pydantic.dev"],
+  zod:["Zod docs (TypeScript)","https://zod.dev"],
+  chunk:["Pinecone: Chunking strategies","https://www.pinecone.io/learn/chunking-strategies/"],
+  pgv:["pgvector (vectors in Postgres)","https://github.com/pgvector/pgvector"],
+  chroma:["Chroma docs","https://docs.trychroma.com"],
+  tools:["Claude API: tool use","https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview"],
+  mcp:["Model Context Protocol docs","https://modelcontextprotocol.io"],
+  promptfoo:["promptfoo (LLM evals and red teaming)","https://www.promptfoo.dev/docs/intro/"],
+  langfuse:["Langfuse docs (LLM tracing)","https://langfuse.com/docs"],
+  cache:["Claude API: prompt caching","https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"],
+  fastapi:["FastAPI docs","https://fastapi.tiangolo.com"],
+  docker:["Docker: get started","https://docs.docker.com/get-started/"],
+  hf:["Hugging Face LLM course","https://huggingface.co/learn/llm-course"]
+});
+// Resources per task, by week: [product tasks], [AI tasks]
+const TR={
+  1:[[["pm"],["insp"],["pm"],[]],[["api"], ["api"], ["gml"]]],
+  2:[[["mom"],[],["persona"],["jtbd"]],[["ollama"], ["ollama"], ["b3"]]],
+  3:[[["mom"],["mom"],["mom"],["affin"]],[["stream"], ["tok"], ["kar"]]],
+  4:[[["pm"],["vpc"],["pos"],[]],[["ant"], ["pydantic", "zod"], ["pe"]]],
+  5:[[["ebt"],["pm"],["okr"],["pm"]],[["emb"], ["chunk"]]],
+  6:[[[],["rice"],["pm"]],[["pgv", "chroma"], ["dla"], ["vdb"]]],
+  7:[[["lenny"],["gherkin"],[],["scrum","kanban"]],[["tools"], ["mcp"], ["agents"]]],
+  8:[[["ns"],["pm"],["ab"],["cdh"],[]],[["evals"], ["promptfoo"], ["promptfoo"]]],
+  9:[[["pair"],["pair"],["aie"],[]],[["owasp"], ["api"]]],
+  10:[[["lenny"],["pm"],[],["lenny"]],[["langfuse"], ["cache"], ["price"]]],
+  11:[[[]],[["fastapi"], [], ["evals"]]],
+  12:[[["lenny"],[],[],[]],[["docker"], ["hf"], ["ai"]]]
+};
+const taskRes=id=>{const[,w,t,i]=id.match(/^w(\d+)-([pe])(\d+)$/);return(TR[w]?.[t==="p"?0:1]?.[+i])||[]};
+const dayRes=d=>[...new Set(d.flatMap(([id])=>taskRes(id)))];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+// Spread a week's tasks over Monday to Friday: Product and AI interleaved in proportion, each track kept in order, days as even as possible.
+const plan=w=>{
+  const p=w.pm.map((t,i)=>["w"+w.n+"-p"+i,t,"Product"]),a=w.ai.map((t,i)=>["w"+w.n+"-e"+i,t,"AI"]),seq=[];
+  let i=0,j=0;
+  while(i<p.length||j<a.length){
+    if(j>=a.length||(i<p.length&&(i+1)/p.length<=(j+1)/a.length))seq.push(p[i++]);else seq.push(a[j++]);
+  }
+  const base=Math.floor(seq.length/5),extra=seq.length%5,out=[];let k=0;
+  for(let d=0;d<5;d++){const n=base+(d<extra?1:0);out.push(seq.slice(k,k+n));k+=n}
+  return out;
+};
+const box=([id,t,tag])=>`<label class="t"><input type="checkbox" id="${id}" data-id="${id}"><span>${tag?`<em class="tag ${tag==="AI"?"ai":""}">${tag}</em>`:""}${esc(t)}</span></label>`;
+const weekHtml=w=>`<details class="week" id="week-${w.n}">
+<summary><span class="wnum"><b>${w.n}</b>${ICON_CHECK}</span><span class="wt"><small id="wl${w.n}">Week ${w.n}</small><h3>${esc(w.title)}</h3></span><span class="meter"><span class="bar"><i id="m${w.n}"></i></span><span id="c${w.n}"></span></span>${ICON_CHEV}</summary>
+<div class="wbody">
+<div class="days">${plan(w).map((d,i)=>{const rs=dayRes(d);return `<details class="day" id="d${w.n}-${i}"><summary><span class="dname">${DAYS[i]}<small>Day ${i+1}</small></span><span class="dcount" id="dc${w.n}-${i}"></span>${ICON_CHEV}</summary>
+<div class="dbody">${d.map(box).join("")}${rs.length?`<div class="dres"><h4>Resources for today</h4><ul>${rs.map(k=>`<li><a href="${R[k][1]}" target="_blank" rel="noopener">${esc(R[k][0])}${ICON_OUT}</a></li>`).join("")}</ul></div>`:""}</div></details>`}).join("")}
+<div class="wkend"><span class="dname">Weekend<small>Optional</small></span><span class="wknote">Catch up on anything left, then write your weekly reflection below.</span></div></div>
+<div class="extra"><div><h4>Key terms to use in English</h4><div class="terms">${w.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div></div>
+<div class="refl"><label for="note-w${w.n}">Weekly reflection<span>Write 3 to 5 sentences in English. What did you learn, and what will you try next?</span></label><textarea id="note-w${w.n}" data-note="note-w${w.n}" placeholder="This week I learned that…"></textarea></div>
+</div>
+</details>`;
+$("main").innerHTML=M.map(m=>`<section class="month" id="month-${m.n}" aria-labelledby="mh${m.n}"><div class="wrap">
+<div class="mhead"><div><h2 id="mh${m.n}">Month ${m.n}: ${esc(m.title)}</h2><p>${esc(m.goal)}</p><div class="mprog" id="mp${m.n}"></div></div><div class="deliv">${ICON_FLAG}<div><strong>Month ${m.n} deliverable</strong>${esc(m.deliv)}</div></div></div>
+${W.filter(w=>w.m===m.n).map(weekHtml).join("")}</div></section>`).join("");
+$("stairs").innerHTML=W.map(w=>`<a class="step" href="#week-${w.n}" id="st${w.n}" style="--h:${(18+w.n/12*82).toFixed(1)}%"><i id="s${w.n}"></i></a>`).join("");
+$("stepsNum").innerHTML=W.map(w=>`<span id="sn${w.n}">${w.n}</span>`).join("");
+$("nav").innerHTML=W.map(w=>`<a href="#week-${w.n}" id="n${w.n}">W${w.n}</a>`).join("");
+
+let cur=0,nextId=null,userToggled=false;
+const paint=()=>{
+  let total=0;cur=0;nextId=null;
+  const mDone={},mAll={};
+  for(const w of W){
+    const ts=tasks(w),d=ts.filter(([id])=>done.has(id)).length,p=d/ts.length;
+    $("m"+w.n).style.width=(p*100)+"%";
+    $("c"+w.n).textContent=p===1?"Done":d+" / "+ts.length;
+    $("s"+w.n).style.height=(p*100)+"%";
+    if(!cur&&p<1){cur=w.n;nextId=plan(w).flat().find(([id])=>!done.has(id))}
+    total+=d;mDone[w.m]=(mDone[w.m]||0)+d;mAll[w.m]=(mAll[w.m]||0)+ts.length;
+  }
+  for(const w of W){
+    const ts=tasks(w),d=ts.filter(([id])=>done.has(id)).length,full=d===ts.length,now=w.n===cur;
+    $("n"+w.n).classList.toggle("done",full);$("n"+w.n).classList.toggle("now",now);
+    if(now)$("n"+w.n).setAttribute("aria-current","step");else $("n"+w.n).removeAttribute("aria-current");
+    $("st"+w.n).classList.toggle("now",now);$("sn"+w.n).classList.toggle("now",now);
+    $("st"+w.n).setAttribute("aria-label","Week "+w.n+": "+d+" of "+ts.length+" done"+(now?", current week":""));
+    const art=$("week-"+w.n);art.classList.toggle("is-done",full);art.classList.toggle("is-now",now);
+    $("wl"+w.n).textContent="Week "+w.n+(now?" · this week":full?" · complete":"");
+  }
+  const wd=new Date().getDay()-1;
+  for(const el of document.querySelectorAll(".day.today"))el.classList.remove("today");
+  for(const el of document.querySelectorAll(".day small"))el.textContent="Day "+(+el.closest(".day").id.split("-")[1]+1);
+  if(cur&&wd>=0&&wd<5){const row=$("d"+cur+"-"+wd);row.classList.add("today");row.querySelector("small").textContent="Today"}
+  for(const w of W)plan(w).forEach((d,i)=>{const n=d.filter(([id])=>done.has(id)).length,el=$("dc"+w.n+"-"+i);el.textContent=n===d.length?"Done":n+" / "+d.length;$("d"+w.n+"-"+i).classList.toggle("is-done",n===d.length)});
+  for(const m of M)$("mp"+m.n).textContent=mDone[m.n]+" of "+mAll[m.n]+" tasks done";
+  $("pct").textContent=Math.round(total/ALL.length*100)+"%";
+  $("pctTxt").textContent=total+" of "+ALL.length+" tasks done";
+  if(cur){
+    const w=W[cur-1];
+    $("nextWeek").textContent="Up next · Week "+cur+": "+w.title;
+    $("nextTask").textContent=nextId[1];
+    $("nextGo").href="#week-"+cur;$("nextGo").hidden=false;$("nextDo").hidden=false;
+  }else{
+    $("nextWeek").textContent="All 12 weeks complete";
+    $("nextTask").textContent="You finished every task. Share your case study and ask for feedback.";
+    $("nextGo").hidden=true;$("nextDo").hidden=true;
+  }
+  for(const[id]of ALL)$(id).checked=done.has(id);
+};
+const fillNotes=()=>{for(const ta of document.querySelectorAll("textarea[data-note]"))if(document.activeElement!==ta)ta.value=notes[ta.dataset.note]||""};
+const openCurrent=()=>{
+  const nv=$("nav"),c=$("n"+(cur||12));nv.scrollLeft=c.offsetLeft-nv.clientWidth/2+c.offsetWidth/2;
+  if(userToggled)return;for(const w of W)$("week-"+w.n).open=w.n===(cur||12);
+  // open one day per week: today in the current week, otherwise the first day with tasks left
+  const wd=new Date().getDay()-1;
+  for(const w of W){
+    const days=plan(w);let pick=days.findIndex(d=>d.some(([id])=>!done.has(id)));
+    if(w.n===cur&&wd>=0&&wd<5)pick=wd;
+    days.forEach((_,i)=>$("d"+w.n+"-"+i).open=i===pick);
+  }
+};
+paint();fillNotes();openCurrent();
+$("main").addEventListener("click",e=>{if(e.target.closest(".week>summary"))userToggled=true});
+// links to a week (nav, staircase, Up next) open it before scrolling
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#week-"]');if(!a)return;
+  const d=document.querySelector(a.getAttribute("href"));if(d&&d.tagName==="DETAILS")d.open=true;
+});
+
+const root=document.documentElement,TK="pmai12-theme",themeTxt=$("themeTxt");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const setTheme=t=>{root.dataset.theme=t;themeTxt.textContent=t==="dark"?"Light":"Dark";try{localStorage.setItem(TK,t)}catch(e){}};
+try{const t=localStorage.getItem(TK);if(t==="dark"||t==="light")setTheme(t)}catch(e){}
+themeTxt.textContent=isDark()?"Light":"Dark";
+$("theme").addEventListener("click",()=>setTheme(isDark()?"light":"dark"));
+
+const put=(id,data)=>{if(col)col.doc(id).set(data).catch(()=>{status.textContent="Could not save to your account. Your progress is kept in this browser."})};
+$("main").addEventListener("change",e=>{
+  const id=e.target.dataset.id;if(!id)return;
+  e.target.checked?done.add(id):done.delete(id);
+  saveLocal();paint();put(id,{done:e.target.checked});
+});
+// "Mark as done" in the Up next card does exactly what ticking the checkbox does
+$("nextDo").addEventListener("click",()=>{
+  if(!nextId)return;const id=nextId[0];
+  done.add(id);saveLocal();paint();put(id,{done:true});
+});
+const timers={};
+$("main").addEventListener("input",e=>{
+  const k=e.target.dataset.note;if(!k)return;
+  notes[k]=e.target.value;saveLocal();
+  clearTimeout(timers[k]);timers[k]=setTimeout(()=>put(k,{text:notes[k]}),800);
+});
+
+status.textContent="Progress is saved in this browser.";
+(async()=>{
+  try{
+    const[d,u]=await Promise.all([window.claude?.use?.("db"),window.claude?.use?.("user")]);
+    if(!d||!u)return;
+    const uid=await u.id();if(!uid)return;
+    const c=d.collection("data/users/"+uid);
+    let timedOut=false;const t=setTimeout(()=>{timedOut=true;status.textContent="Your account is slow to answer. Progress is saved in this browser for now."},10000);
+    const snap=await c.get();clearTimeout(t);
+    const seen=new Set();
+    for(const s of snap.docs){
+      seen.add(s.id);const v=s.data();
+      if(s.id.startsWith("note-"))notes[s.id]=v.text||"";
+      else v.done?done.add(s.id):done.delete(s.id);
+    }
+    col=c;
+    // move items only kept in this browser into the account
+    for(const id of done)if(!seen.has(id))put(id,{done:true});
+    for(const k in notes)if(!seen.has(k)&&notes[k])put(k,{text:notes[k]});
+    saveLocal();paint();fillNotes();openCurrent();
+    status.textContent="Progress is saved to your account, so it follows you across devices.";
+  }catch(e){status.textContent="Progress is saved in this browser."}
+})();
+}
+</script>
+</body>
+</html>
